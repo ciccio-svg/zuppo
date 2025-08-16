@@ -1,0 +1,575 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="it"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Korg Radias Generator&lt;/title&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- PWA Meta Tags --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="apple-mobile-web-app-capable" content="yes"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="apple-mobile-web-app-title" content="Radias Gen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="theme-color" content="#1a1a2e"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="description" content="Generatore di patch random per Korg Radias con supporto MIDI"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- PWA Icons --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="icon" type="image/png" sizes="192x192" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9InVybCgjZ3JhZGllbnQwX2xpbmVhcl8xXzEpIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMV8xIiB4MT0iMCIgeTE9IjAiIHgyPSIxOTIiIHkyPSIxOTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzFhMWEyZSIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0ZWNkYzQiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9InVybCgjZ3JhZGllbnQwX2xpbmVhcl8xXzEpIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMV8xIiB4MT0iMCIgeTE9IjAiIHgyPSIxOTIiIHkyPSIxOTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzFhMWEyZSIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0ZWNkYzQiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Web App Manifest --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIktvcmcgUmFkaWFzIEdlbmVyYXRvciIsCiAgInNob3J0X25hbWUiOiAiUmFkaWFzIEdlbiIsCiAgImRlc2NyaXB0aW9uIjogIkdlbmVyYXRvcmUgZGkgcGF0Y2ggcmFuZG9tIHBlciBLb3JnIFJhZGlhcyIsCiAgInN0YXJ0X3VybCI6ICIuLyIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiIzFhMWEyZSIsCiAgInRoZW1lX2NvbG9yIjogIiMxYTFhMmUiLAogICJvcmllbnRhdGlvbiI6ICJwb3J0cmFpdCIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjNhV1IwYUQwaU1Ua3lJaUJvWldsbmFIUTlJakU1TWlJZ2RtbGxkMEp2ZUQwaU1DQXdJREU1TWlBeE9USWlJR1pwYkd3OUltNXZibVVpSUhodGJHNXpQU0pvZEhSd09pOHZkM2QzTG5jekxtOXlaeTh5TURBd0wzTjJaeUkrUEhKbFkzUWdkMmxrZEdnOUlqRTVNaUlnYUdWcFoyaDBQU0k1TWlJZ2NuZzlJakkwSWlCbWFXeHNQU0oxY213b0kyZHlZV1JwWlc1ME1GOXNhVzVsWVhKZk1WOHhLU0l2UGp4a1pXWnpQanh1SUdseVlXUnBaVzUwU1dROUltZHlZV1JwWlc1ME1GOXNhVzVsWVhKZk1WOHhJaUI0TVQwaU1DSWllVEU5SWpBaUlIZ3lQU0l4T1RJaUlIa3lQU0k1TWlJZ1ozSmhaR2xsYm5SVWJtbDBjejBpZFhObGNsTndZV05sVDI1VmMyVWlQanhrYzNSdmNDQnpkRzl3TFdOdmJHOXlQU0lpTVdFeFlXSXJJaTgrUEhOMGIzQWdiV1ptYzJWMFBTSXhJaUJ6ZEc5d0xXTnZiRzl5UFNJaU5HVmpFeUlpTHo0OEwyeHBibVZoY2tkdVpHbGxiblErUEM5a1pXWnpQand2YzNablBnbz0iLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiCiAgICB9CiAgXSwKICAiY2F0ZWdvcmllcyI6IFsibXVzaWMiLCAiYXVkaW8iLCAidG9vbHMiXQp9"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--primary-color: #4ecdc4;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--secondary-color: #ff6b6b;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--background-dark: #1a1a2e;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--background-medium: #16213e;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--background-light: rgba(255, 255, 255, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--text-primary: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--text-secondary: #cccccc;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>* {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-sizing: border-box;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-tap-highlight-color: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(135deg, var(--background-dark), var(--background-medium), #0f3460);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: var(--text-primary);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: env(safe-area-inset-top, 20px) env(safe-area-inset-right, 20px) env(safe-area-inset-bottom, 20px) env(safe-area-inset-left, 20px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow-x: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-user-select: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>user-select: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: var(--background-light);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(20px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-backdrop-filter: blur(20px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding-top: env(safe-area-inset-top, 0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header h1 {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: clamp(1.8rem, 5vw, 2.5rem);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 5px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-background-clip: text;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-text-fill-color: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-clip: text;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header p {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 0.8;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.controls {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.control-section {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255, 255, 255, 0.05);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(255, 255, 255, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.control-section h3 {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: var(--primary-color);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1.1rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.sound-types {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.sound-type-btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 10px 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: var(--background-light);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 2px solid rgba(255, 255, 255, 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.3s ease;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 0.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>letter-spacing: 0.5px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.sound-type-btn:active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: scale(0.95);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.sound-type-btn.active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.midi-controls {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.midi-device-select {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: var(--background-light);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(255, 255, 255, 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-appearance: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>appearance: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.midi-device-select option {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: var(--background-dark);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.action-buttons {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex: 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>min-width: 120px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.3s ease;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>letter-spacing: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn:active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: scale(0.95);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-primary {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(45deg, var(--secondary-color), #ff8e8e);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-secondary {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(45deg, var(--primary-color), #44a08d);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 15px rgba(78, 205, 196, 0.4);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn:disabled {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 0.6;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: not-allowed;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.main-generate-btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 20px 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1.2rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: pulse 2s infinite;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes pulse {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>0% { box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>50% { box-shadow: 0 6px 25px rgba(78, 205, 196, 0.6); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>100% { box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.patch-display {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(0, 0, 0, 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(255, 255, 255, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.patch-info {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>grid-template-columns: 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>@media (min-width: 768px) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.patch-info {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>grid-template-columns: repeat(2, 1fr);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.controls {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>grid-template-columns: 1fr 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>gap: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.param-group {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255, 255, 255, 0.05);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-left: 4px solid var(--primary-color);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.param-group h4 {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: var(--primary-color);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.param {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 0.85rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.param-name {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: var(--text-secondary);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.param-value {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: var(--text-primary);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.status {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.status.success {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(78, 205, 196, 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid var(--primary-color);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: var(--primary-color);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.status.error {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255, 107, 107, 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid var(--secondary-color);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: var(--secondary-color);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.status.info {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255, 193, 7, 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid #ffc107;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #ffc107;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.midi-status-indicator {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-right: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #ff6b6b;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.midi-status-indicator.connected {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: var(--primary-color);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: blink 1s infinite;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes blink {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>0%, 50% { opacity: 1; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>51%, 100% { opacity: 0.3; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.install-prompt {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 20px 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.install-prompt.show {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: slideIn 0.3s ease;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes slideIn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>from { transform: translateY(-20px); opacity: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to { transform: translateY(0); opacity: 1; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* iOS Safe Area */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@supports (padding: max(0px)) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>padding-top: max(20px, env(safe-area-inset-top));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>padding-bottom: max(20px, env(safe-area-inset-bottom));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Dark mode media query */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@media (prefers-color-scheme: dark) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>--background-dark: #0a0a0a;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>--background-medium: #1a1a1a;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="install-prompt" id="installPrompt"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;📱 Installa l'App&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Aggiungi Korg Radias Generator alla tua schermata home per un accesso rapido!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-primary" id="installBtn" style="margin-top: 10px;"&gt;Installa App&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-secondary" id="dismissBtn" style="margin-top: 10px;"&gt;Non ora&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1&gt;🎹 Radias Generator&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;Generatore patch per Korg Radias&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="control-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3&gt;🎵 Tipologia Suono&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="sound-types"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="sound-type-btn active" data-type="random"&gt;All&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="sound-type-btn" data-type="dark"&gt;Dark&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="sound-type-btn" data-type="piano"&gt;Piano&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="sound-type-btn" data-type="vocoder"&gt;Vocoder&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="sound-type-btn" data-type="pad"&gt;Pad&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="sound-type-btn" data-type="lead"&gt;Lead&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="sound-type-btn" data-type="bass"&gt;Bass&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="sound-type-btn" data-type="arp"&gt;Arp&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="sound-type-btn" data-type="fx"&gt;FX&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="sound-type-btn" data-type="ambient"&gt;Ambient&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="control-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3&gt;🎹 Connessione MIDI&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="midi-controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="margin-bottom: 10px; font-size: 0.9rem;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="midi-status-indicator" id="midiIndicator"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span id="midiStatus"&gt;Inizializzazione MIDI...&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;select class="midi-device-select" id="midiOutputSelect"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value=""&gt;Caricamento...&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="action-buttons"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="btn btn-secondary" id="connectMidiBtn"&gt;🔗 Connetti&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="btn btn-primary" id="sendPatchBtn" disabled&gt;📤 Invia&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-primary main-generate-btn" id="generateBtn"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>🎲 Genera Patch Random</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="action-buttons" style="margin-top: 15px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn btn-secondary" id="saveBtn"&gt;💾 Salva&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn btn-secondary" id="shareBtn"&gt;📱 Condividi&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn btn-secondary" id="refreshMidiBtn"&gt;🔄 Ricarica MIDI&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="patch-display" id="patchDisplay"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 style="color: var(--primary-color); margin-bottom: 15px;"&gt;🎛️ Parametri Patch&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="patch-info" id="patchInfo"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p style="text-align: center; color: #666; font-style: italic;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Genera una patch per visualizzare i parametri</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="status info" id="status"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>🚀 App pronta! Seleziona un suono e genera la tua patch</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>class StandaloneRadiasGenerator {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>constructor() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.currentSoundType = 'random';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.currentPatch = null;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.midiOutput = null;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.midiAccess = null;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.deferredPrompt = null;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Mobile-optimized sound presets (same as before but optimized)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.soundTypePresets = {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>dark: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc1Wave: ['Sawtooth', 'Square', 'Pulse'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc1Octave: [-1, 0, 1],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc2Wave: ['Sawtooth', 'Triangle', 'Noise'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterType: ['LPF', 'BPF'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterCutoff: [20, 60],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterRes: [30, 80],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterEnvAmount: [-30, 30],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampAttack: [10, 50],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampDecay: [20, 80],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampSustain: [20, 60],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampRelease: [30, 100],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>lfo1Rate: [0.1, 2.0],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>lfo1Amount: [10, 40],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>effects: ['Distortion', 'Chorus', 'Delay']</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>piano: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc1Wave: ['Sine', 'Triangle'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc1Octave: [0, 1],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc2Wave: ['Sine', 'Triangle', 'Sawtooth'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterType: ['LPF'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterCutoff: [60, 127],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterRes: [5, 25],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterEnvAmount: [10, 50],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampAttack: [0, 10],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampDecay: [30, 80],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampSustain: [40, 80],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampRelease: [20, 60],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>lfo1Rate: [0.05, 0.5],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>lfo1Amount: [2, 15],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>effects: ['Reverb', 'Chorus', 'Delay']</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>vocoder: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc1Wave: ['Sawtooth', 'Square'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc1Octave: [0, 1],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc2Wave: ['Pulse', 'Noise'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterType: ['BPF', 'HPF'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterCutoff: [40, 90],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterRes: [50, 90],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterEnvAmount: [20, 60],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampAttack: [5, 20],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampDecay: [10, 40],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampSustain: [60, 90],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampRelease: [10, 40],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>lfo1Rate: [0.5, 4.0],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>lfo1Amount: [20, 60],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>effects: ['Vocoder', 'Chorus', 'Delay']</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>pad: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc1Wave: ['Sawtooth', 'Triangle'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc1Octave: [-1, 0],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc2Wave: ['Sine', 'Triangle'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterType: ['LPF'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterCutoff: [30, 80],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterRes: [10, 40],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterEnvAmount: [20, 60],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampAttack: [30, 80],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampDecay: [40, 100],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampSustain: [60, 100],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampRelease: [50, 127],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>lfo1Rate: [0.1, 1.0],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>lfo1Amount: [5, 30],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>effects: ['Reverb', 'Chorus', 'Delay']</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>lead: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc1Wave: ['Sawtooth', 'Square'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc1Octave: [0, 1, 2],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc2Wave: ['Sawtooth', 'Pulse'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterType: ['LPF', 'BPF'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterCutoff: [60, 100],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterRes: [20, 70],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterEnvAmount: [30, 80],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampAttack: [0, 15],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampDecay: [20, 60],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampSustain: [50, 80],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampRelease: [10, 40],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>lfo1Rate: [1.0, 8.0],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>lfo1Amount: [10, 50],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>effects: ['Distortion', 'Delay', 'Chorus']</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>bass: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc1Wave: ['Sine', 'Sawtooth'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc1Octave: [-2, -1, 0],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc2Wave: ['Square', 'Pulse'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterType: ['LPF'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterCutoff: [20, 70],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterRes: [10, 50],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterEnvAmount: [20, 60],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampAttack: [0, 5],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampDecay: [15, 50],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampSustain: [40, 80],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampRelease: [5, 30],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>lfo1Rate: [0.5, 3.0],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>lfo1Amount: [5, 25],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>effects: ['Compressor', 'Distortion', 'Chorus']</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>arp: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc1Wave: ['Square', 'Pulse'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc1Octave: [0, 1, 2],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc2Wave: ['Sawtooth', 'Triangle'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterType: ['LPF', 'HPF'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterCutoff: [50, 100],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterRes: [30, 70],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterEnvAmount: [40, 80],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampAttack: [0, 10],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampDecay: [10, 40],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampSustain: [20, 60],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampRelease: [5, 25],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>lfo1Rate: [2.0, 16.0],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>lfo1Amount: [20, 60],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>effects: ['Delay', 'Reverb', 'Chorus']</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>fx: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc1Wave: ['Noise', 'Pulse'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc1Octave: [-1, 0, 1],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>osc2Wave: ['Noise', 'Sawtooth'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterType: ['BPF', 'HPF'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterCutoff: [10, 127],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterRes: [50, 127],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>filterEnvAmount: [-50, 50],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampAttack: [0, 100],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampDecay: [10, 127],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampSustain: [0, 100],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ampRelease: [10, 127],</p>
+</body>
+</html>
